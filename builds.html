@@ -35,10 +35,11 @@
 
 <div class="wrap">
   <div class="tabs" id="repo-tabs" role="tablist" aria-label="Kernel tree">
-    <button class="tab" role="tab" data-repo="gki" aria-selected="true">GKI 2.0 <span>629</span></button>
-    <button class="tab" role="tab" data-repo="oneplus" aria-selected="false">OnePlus <span>169</span></button>
-    <button class="tab" role="tab" data-repo="samsung" aria-selected="false">Samsung <span>62</span></button>
-    <button class="tab" role="tab" data-repo="sultan" aria-selected="false">Sultan / Pixel <span>6</span></button>
+    <button class="tab" role="tab" data-repo="all" aria-selected="true">All <span>—</span></button>
+    <button class="tab" role="tab" data-repo="gki" aria-selected="false">GENERIC <span>—</span></button>
+    <button class="tab" role="tab" data-repo="oneplus" aria-selected="false">OnePlus <span>—</span></button>
+    <button class="tab" role="tab" data-repo="samsung" aria-selected="false">Samsung <span>—</span></button>
+    <button class="tab" role="tab" data-repo="sultan" aria-selected="false">Sultan / Pixel <span>—</span></button>
   </div>
 
   <div class="filters">
@@ -69,6 +70,63 @@
   <div class="more" id="more" hidden><button class="btn">load more</button></div>
 </div>
 
+<section id="kernel-version-explained">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="kicker">Help</p>
+      <h1>Kernel version explained</h1>
+      <p>Every build file name starts with the kernel version string. Here's what each part means, using a real example:</p>
+    </div>
+
+    <div class="kernver-wrap">
+      <div class="kernver-full">
+        <div class="kv-label">Full string</div>
+        <div class="kv-value">5.15.197-android13-8-00005-g2d8ad9139b89-ab15063902</div>
+        <p class="kv-note">A prebuilt GKI kernel image: Linux 5.15.197, built for Android 13 GKI (patch 8), commit <code>g2d8ad9139b89</code>, build <code>00005</code> of <code>ab15063902</code>.</p>
+      </div>
+
+      <div class="kernver-parts">
+        <div class="kv-part">
+          <div class="kv-part-name">5.15.197</div>
+          <div class="kv-part-desc">Linux kernel version: major.minor.patch. <b>5</b> = major, <b>15</b> = minor, <b>197</b> = patch/sublevel. This is the actual Linux kernel release the build is based on.</div>
+        </div>
+        <div class="kv-part">
+          <div class="kv-part-name">android13</div>
+          <div class="kv-part-desc">Android target / GKI release. <b>android13</b> means it's built against the Android 13 Generic Kernel Image. Match this to your device's kernel branch, not your phone's Android version — a phone on Android 15 can still run a <code>-android13</code> kernel.</div>
+        </div>
+        <div class="kv-part">
+          <div class="kv-part-name">-8-</div>
+          <div class="kv-part-desc">KMI / patch generation within the android13 release. Distinguishes different patch-level generations of the same GKI release.</div>
+        </div>
+        <div class="kv-part">
+          <div class="kv-part-name">00005</div>
+          <div class="kv-part-desc">Commit distance from the base tag (<code>git describe</code> output). How many commits ahead of the tagged kernel version this build is.</div>
+        </div>
+        <div class="kv-part">
+          <div class="kv-part-name">g2d8ad9139b89</div>
+          <div class="kv-part-desc">The Git commit this kernel was built from. The <b>g</b> prefix stands for "git"; <b>2d8ad9139b89</b> is the abbreviated commit hash. The same commit = the same kernel source.</div>
+        </div>
+        <div class="kv-part">
+          <div class="kv-part-name">ab15063902</div>
+          <div class="kv-part-desc">Build number suffix (<code>BUILD_NUMBER</code> in the CI build). Identifies the exact CI run that produced this artifact.</div>
+        </div>
+      </div>
+
+      <div class="kernver-quick">
+        <p class="kick">Quick reference</p>
+        <table class="kv-table">
+          <tr><td><code>5.15.197</code></td><td>Linux kernel version (major.minor.patch)</td></tr>
+          <tr><td><code>android13</code></td><td>GKI target release (match your device's kernel branch)</td></tr>
+          <tr><td><code>8</code></td><td>Patch generation within the GKI release</td></tr>
+          <tr><td><code>00005</code></td><td>Commit distance from base tag</td></tr>
+          <tr><td><code>g2d8ad9139b89</code></td><td>Git commit hash (<code>g</code> = git)</td></tr>
+          <tr><td><code>ab15063902</code></td><td>CI build number</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap foot">
     <span>Wild Kernels · GPL-3.0 · built in public</span>
@@ -81,8 +139,8 @@
   </div>
 </footer>
 
-<script src="data.js"></script>
-<script src="stats.js"></script>
-<script src="assets/showcase.js"></script>
+<script src="data.js?v=3"></script>
+<script src="stats.js?v=3"></script>
+<script src="assets/showcase.js?v=3"></script>
 </body>
 </html>

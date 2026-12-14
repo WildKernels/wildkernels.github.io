@@ -60,19 +60,27 @@
     var D = window.WK;
 
     var LABELS = {
+      all: { f1: "Kernel line", f2: "Android target", root: "Root flavor" },
       gki: { f1: "Kernel line", f2: "Android target", root: "Root flavor" },
       oneplus: { f1: "Device", f2: "Android target", root: "Root" },
       samsung: { f1: "Device model", f2: "One UI", root: "" },
       sultan: { f1: "Device", f2: "Android target", root: "Build" }
     };
-    var state = { repo: "gki", f1: "", f2: "", root: "", q: "", limit: 24, sort: "dl" };
+    var state = { repo: "all", f1: "", f2: "", root: "", q: "", limit: 24, sort: "dl" };
     var el = {
       tabs: $("#repo-tabs"), f1: $("#f1"), f2: $("#f2"), root: $("#froot"), q: $("#q"),
       count: $("#count"), release: $("#release-meta"), more: $("#more"), empty: $("#empty"),
       l1: $("#l1"), l2: $("#l2"), sort: $("#sort"), clear: $("#clear")
     };
 
-    var assets = function () { return D.repos[state.repo].assets; };
+    var assets = function () {
+      if (state.repo === "all") {
+        var out = [];
+        Object.keys(D.repos).forEach(function (k) { out = out.concat(D.repos[k].assets || []); });
+        return out;
+      }
+      return D.repos[state.repo].assets;
+    };
     var f1v = function (a) { return a.line || a.device || ""; };
     var f2v = function (a) { return a.android || (a.oneui ? "One UI " + a.oneui : "") || ""; };
 
@@ -98,7 +106,7 @@
     }
 
     function sync() {
-      var L = LABELS[state.repo], repo = D.repos[state.repo];
+      var L = LABELS[state.repo];
       el.l1.textContent = L.f1;
       el.l2.textContent = L.f2;
       fillSelect(el.f1, uniq(assets().map(f1v)), state.f1);
@@ -109,8 +117,25 @@
       } else {
         el.root.parentElement.hidden = true;
       }
-      el.release.innerHTML = "latest <a href=\"" + esc(repo.url) + "\" target=\"_blank\" rel=\"noopener\">" +
-        esc(repo.tag) + "</a> · published " + esc(repo.published) + " · ★ " + fmt(repo.stars) + " stars";
+      if (state.repo === "all") {
+        var totalStars = Object.keys(D.repos).reduce(function (s, k) { return s + (D.repos[k].stars || 0); }, 0);
+        el.release.innerHTML = "All repos · ★ " + fmt(totalStars) + " stars";
+      } else {
+        var repo = D.repos[state.repo];
+        el.release.innerHTML = "latest <a href=\"" + esc(repo.url) + "\" target=\"_blank\" rel=\"noopener\">" +
+          esc(repo.tag) + "</a> · published " + esc(repo.published) + " · ★ " + fmt(repo.stars) + " stars";
+      }
+    }
+
+    function fillTabCounts() {
+      $$(".tab", el.tabs).forEach(function (t) {
+        var repo = t.dataset.repo;
+        var n = repo === "all"
+          ? Object.keys(D.repos).reduce(function (s, k) { return s + (D.repos[k].assets || []).length; }, 0)
+          : (D.repos[repo] && D.repos[repo].assets || []).length;
+        var span = t.querySelector("span");
+        if (span) span.textContent = fmt(n);
+      });
     }
 
     function rows() {
@@ -178,7 +203,7 @@
         $$(".tab", el.tabs).forEach(function (x) {
           x.setAttribute("aria-selected", String(x === t));
         });
-        sync(); render();
+        sync(); fillTabCounts(); render();
       });
     });
 
@@ -200,7 +225,7 @@
     function applyHash() {
       var h = new URLSearchParams(location.hash.replace(/^#/, ""));
       if (!h.toString()) return;
-      if (h.get("repo") && D.repos[h.get("repo")]) state.repo = h.get("repo");
+      if (h.get("repo") && (h.get("repo") === "all" || D.repos[h.get("repo")])) state.repo = h.get("repo");
       state.f1 = h.get("line") || "";
       state.f2 = h.get("android") || "";
       state.root = h.get("root") || "";
@@ -210,11 +235,11 @@
       $$(".tab", el.tabs).forEach(function (x) {
         x.setAttribute("aria-selected", String(x.dataset.repo === state.repo));
       });
-      sync(); render();
+      sync(); fillTabCounts(); render();
     }
     applyHash();
     window.addEventListener("hashchange", applyHash);
-    sync(); render();
+    sync(); fillTabCounts(); render();
   }
 
   /* ---------- docs: TOC highlight ---------- */

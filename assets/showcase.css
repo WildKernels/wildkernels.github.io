@@ -270,3 +270,30 @@ footer{border-top:1px solid var(--line);padding-block:34px 44px;font-size:13.5px
 @media (max-width:370px){
   .vers{grid-template-columns:1fr}
 }
+
+/* ---------- kernel version explained ---------- */
+.kernver-wrap{display:flex;flex-wrap:wrap;gap:26px;margin-top:24px;align-items:flex-start}
+.kernver-full{flex:0 0 260px;background:#0b1a14;border:1px solid var(--line);border-radius:10px;padding:18px}
+.kernver-full .kv-label{font-family:var(--m);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9db2a7;margin-bottom:8px}
+.kernver-full .kv-value{font-family:var(--m);font-size:13px;color:#e6f1ea;word-break:break-all;margin-bottom:10px}
+.kernver-full .kv-note{font-size:13px;color:#b9c8bf;line-height:1.5}
+.kernver-parts{flex:1;display:flex;flex-wrap:wrap;gap:14px}
+.kv-part{border:1px solid var(--line);border-radius:10px;padding:14px 16px;flex:1 1 220px;background:#0b1a14}
+.kv-part .kv-part-name{font-family:var(--m);font-size:15px;color:#b9f24d;font-weight:600;letter-spacing:.02em}
+.kv-part .kv-part-desc{font-size:13px;color:#b9c8bf;line-height:1.5;margin-top:8px}
+.kernver-quick{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.kernver-quick .kick{font-family:var(--m);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9db2a7}
+.kv-table{width:100%;border-collapse:collapse;font-family:var(--m);font-size:13px}
+.kv-table td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.kv-table td:first-child{color:#b9f24d;width:34%;font-size:12px}
+
+@media (max-width:620px){
+  .kernver-wrap{flex-direction:column}
+  .kernver-full{max-width:100%}
+  .kernver-parts{flex-direction:column}
+  .kv-part{flex:1 1 100%}
+}
+
+@media (max-width:370px){
+  .vers{grid-template-columns:1fr}
+}
