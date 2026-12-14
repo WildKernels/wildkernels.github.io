@@ -246,16 +246,18 @@
   var toc = $$(".toc a[href^='#']");
   if (toc.length) {
     var heads = toc.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+    var pin = null; /* clicked / deep-linked entry wins until the reader scrolls */
     var setOn = function (id) {
       toc.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + id); });
     };
     var spy = function () {
+      if (pin) { setOn(pin); return; }
       var line = window.pageYOffset + 140; /* just under the sticky header */
       var idx = -1;
       for (var i = 0; i < heads.length; i++) {
         if (heads[i] && heads[i].getBoundingClientRect().top + window.pageYOffset <= line) idx = i;
       }
-      /* the last section is often too short to ever reach the line,
+      /* short page, tall window: the last section cannot reach the line,
          so at the bottom of the page the last entry is the active one */
       if (window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4) {
         idx = heads.length - 1;
@@ -270,14 +272,20 @@
       requestAnimationFrame(function () { spy(); pending = false; });
     }, { passive: true });
     window.addEventListener("resize", spy);
-    window.addEventListener("hashchange", function () {
-      var id = location.hash.slice(1);
-      if (id) setOn(id);
-      setTimeout(spy, 80);
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (ev) {
+      window.addEventListener(ev, function () { pin = null; }, { passive: true });
     });
     toc.forEach(function (a) {
-      a.addEventListener("click", function () { setOn(a.getAttribute("href").slice(1)); });
+      a.addEventListener("click", function () {
+        pin = a.getAttribute("href").slice(1);
+        setOn(pin);
+      });
     });
+    window.addEventListener("hashchange", function () {
+      var id = location.hash.slice(1);
+      if (id) { pin = id; setOn(id); } else { pin = null; spy(); }
+    });
+    if (location.hash.length > 1) pin = location.hash.slice(1);
     spy();
   }
 
