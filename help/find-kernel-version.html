@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to find your kernel version — Wild Kernels</title>
+<meta name="description" content="Four ways to read the kernel version your Android phone is running: KernelSU Manager, ADB, Termux, or device settings.">
+<meta name="theme-color" content="#04100d">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/showcase.css?v=7">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="../index.html"><img src="https://github.com/WildKernels.png?size=96" alt="Wild Kernels" width="40" height="40" onerror="this.src='../logo.jpg'">Wild Kernels</a>
+    <nav>
+      <a href="../builds.html">Builds</a>
+      <a href="../docs.html">Docs</a>
+      <a href="../projects.html">Projects</a>
+      <a href="index.html" aria-current="page">Help</a>
+      <a href="https://t.me/WildKernels" target="_blank" rel="noopener">Telegram</a>
+    </nav>
+    <a class="btn primary sm" href="../builds.html">Downloads</a>
+  </div>
+</header>
+
+<div class="wrap page-head">
+  <p class="kicker">Help</p>
+  <h1>How to find your kernel version</h1>
+  <p>Before you download anything, find out what your phone is actually running. Four ways, easiest first — every one of them gives the same string.</p>
+</div>
+
+<div class="wrap docs-layout">
+  <nav class="toc" aria-label="Contents">
+<h4>On this page</h4><ol>
+<li><a href="#manager">KernelSU Manager</a></li>
+<li><a href="#adb">ADB</a></li>
+<li><a href="#termux">Termux</a></li>
+<li><a href="#settings">Device settings</a></li>
+</ol>
+  </nav>
+  <div class="doc-body">
+
+    <section>
+      <p>The string you are looking for starts with a Linux version and an <code>androidNN</code> target, for example <code>6.1.172-android14-Wild</code>. The two things you need out of it are the <b>kernel line</b> (<code>5.10</code>, <code>5.15</code>, <code>6.1</code>, <code>6.6</code> or <code>6.12</code>) and the <code>androidNN</code> segment. Once you have it, match it to a build in the <a href="../builds.html">build browser</a> or read <a href="kernel-version.html">kernel version explained</a>.</p>
+
+      <h2 id="manager">KernelSU Manager</h2>
+      <p>If you already run a KernelSU-based manager — KernelSU, KernelSU-Next, BakaSU or ReSukiSU — open it. The home screen shows the kernel that is currently running, e.g. <code>6.1.172-android14-Wild</code>.</p>
+      <p>That is the same string <code>uname -r</code> returns, so you can read the kernel line and <code>androidNN</code> straight off it.</p>
+      <div class="callout note">
+        <p><strong>Watch out.</strong> The manager also shows its own version code (a number like <code>31000</code>) and whether it is <em>Working</em>. That is the manager's version, not the kernel's — do not use it to pick a build.</p>
+      </div>
+      <p>No manager installed yet? Use one of the methods below.</p>
+
+      <h2 id="adb">ADB</h2>
+      <p>From a computer with the phone plugged in and USB debugging enabled:</p>
+<pre><code>adb shell uname -r</code></pre>
+      <p>It prints the running kernel, e.g. <code>6.1.172-android14-Wild</code>. Useful when the phone will not boot a manager, or when you are checking before a flash.</p>
+
+      <h2 id="termux">Termux</h2>
+      <p>No computer needed. Install <a href="https://f-droid.org/packages/com.termux/">Termux</a>, open it and run:</p>
+<pre><code>uname -r</code></pre>
+      <p><code>uname -a</code> prints the full build string if you need more than the version. This is the same command the kernel itself reports, so it always matches what the device is really running.</p>
+
+      <h2 id="settings">Device settings</h2>
+      <p>Android exposes it in Settings, though the path moves between vendors:</p>
+      <table>
+        <thead>
+          <tr><th>Device</th><th>Path</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Pixel / stock Android</td><td>Settings → About phone → Android version → <b>Kernel version</b></td></tr>
+          <tr><td>Samsung</td><td>Settings → About phone → Software information → <b>Kernel version</b></td></tr>
+          <tr><td>OnePlus / Oppo / Realme</td><td>Settings → About device → Version → <b>Kernel version</b></td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <p><strong>Careful.</strong> The <b>Android version</b> on that same screen is a different number. Picking a build from the Android version instead of the kernel version is the most common way people flash the wrong image.</p>
+      </div>
+
+    </section>
+
+  </div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <span>Wild Kernels · GPL-3.0 · built in public</span>
+    <span class="links">
+      <a href="https://t.me/WildKernels" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://github.com/WildKernels" target="_blank" rel="noopener">GitHub</a>
+      <a href="../builds.html">Builds</a>
+      <a href="../docs.html">Docs</a>
+    </span>
+  </div>
+</footer>
+
+<script src="../stats.js?v=7"></script>
+<script src="../assets/showcase.js?v=7"></script>
+</body>
+</html>
