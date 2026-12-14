@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kernel version explained — Wild Kernels</title>
+<meta name="description" content="What every segment of a Wild Kernels kernel version string means: Linux version, GKI target, KMI patch generation, commit distance, hash and build number.">
+<meta name="theme-color" content="#04100d">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/showcase.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="../index.html"><img src="https://github.com/WildKernels.png?size=96" alt="Wild Kernels" width="40" height="40" onerror="this.src='../logo.jpg'">Wild Kernels</a>
+    <nav>
+      <a href="../builds.html">Builds</a>
+      <a href="../docs.html">Docs</a>
+      <a href="../projects.html">Projects</a>
+      <a href="index.html" aria-current="page">Help</a>
+      <a href="https://t.me/WildKernels" target="_blank" rel="noopener">Telegram</a>
+    </nav>
+    <a class="btn primary sm" href="../builds.html">Downloads</a>
+  </div>
+</header>
+
+<div class="wrap page-head">
+  <p class="kicker">Help</p>
+  <h1>Kernel version explained</h1>
+  <p>Every build file name starts with a kernel version string. It tells you which Linux release you are flashing, which Android GKI target it was built for, and which commit it came from.</p>
+</div>
+
+<div class="wrap docs-layout">
+  <nav class="toc" aria-label="Contents">
+<h4>On this page</h4><ol>
+<li><a href="#parts">What each part means</a></li>
+<li><a href="#android">android13 is not your Android version</a></li>
+</ol>
+  </nav>
+  <div class="doc-body">
+
+    <section>
+      <p>Here is a real build name:</p>
+<pre><code>5.15.197-android13-8-00005-g2d8ad9139b89-ab15063902</code></pre>
+      <p>Read left to right: a <strong>Linux 5.15.197</strong> kernel built for the <strong>Android 13 GKI</strong> release, KMI patch generation <strong>8</strong>, taken <strong>5 commits</strong> past the base tag at commit <strong><code>2d8ad9139b89</code></strong>, produced by CI build <strong><code>ab15063902</code></strong>.</p>
+
+      <h2 id="parts">What each part means</h2>
+      <table>
+        <thead>
+          <tr><th>Part</th><th>What it is</th><th>Why it matters</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>5.15.197</code></td><td>Linux kernel version — major.minor.patch. <strong>5</strong> is the major version, <strong>15</strong> the minor, <strong>197</strong> the patch (sublevel).</td><td>The actual upstream Linux release the kernel is based on. The first two numbers (<code>5.15</code>) are the kernel line.</td></tr>
+          <tr><td><code>android13</code></td><td>The Android / GKI target the kernel was built against.</td><td>Match this to your device's kernel branch, not the Android version in Settings.</td></tr>
+          <tr><td><code>8</code></td><td>KMI patch generation within the android13 release.</td><td>Different patch generations of the same GKI release are not interchangeable mid-flash.</td></tr>
+          <tr><td><code>00005</code></td><td>Commit distance from the base tag — <code>git describe</code> output.</td><td>How far ahead of the tagged release this build sits. Higher means newer commits are included.</td></tr>
+          <tr><td><code>g2d8ad9139b89</code></td><td>The Git commit the kernel was built from. The <strong>g</strong> prefix means "git"; the rest is the abbreviated commit hash.</td><td>Same hash means same source — a reference you can look up in the repo.</td></tr>
+          <tr><td><code>ab15063902</code></td><td>The CI build number (<code>BUILD_NUMBER</code>).</td><td>Identifies the exact workflow run that produced this artifact.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="android">android13 is not your Android version</h2>
+      <div class="callout note">
+        <p><strong>Common mistake.</strong> A phone on Android 16 can still run a <code>6.1.x-android14</code> kernel. Matching by Settings → About phone instead of <code>uname -r</code> is how people flash the wrong image.</p>
+      </div>
+      <p>The <code>androidNN</code> segment tracks the GKI kernel branch your device ships, which lags the user-facing Android release. Check with:</p>
+<pre><code>uname -r</code></pre>
+      <p>See <a href="choosing-a-build.html">which build do I need?</a> for the matching steps.</p>
+    </section>
+
+  </div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <span>Wild Kernels · GPL-3.0 · built in public</span>
+    <span class="links">
+      <a href="https://t.me/WildKernels" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://github.com/WildKernels" target="_blank" rel="noopener">GitHub</a>
+      <a href="../builds.html">Builds</a>
+      <a href="../docs.html">Docs</a>
+    </span>
+  </div>
+</footer>
+
+<script src="../stats.js"></script>
+<script src="../assets/showcase.js"></script>
+</body>
+</html>

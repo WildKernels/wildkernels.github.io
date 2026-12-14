@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the file names mean — Wild Kernels</title>
+<meta name="description" content="How to tell a Wild Kernels kernel zip from a manager APK and a metamodule by the file name.">
+<meta name="theme-color" content="#04100d">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/showcase.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="../index.html"><img src="https://github.com/WildKernels.png?size=96" alt="Wild Kernels" width="40" height="40" onerror="this.src='../logo.jpg'">Wild Kernels</a>
+    <nav>
+      <a href="../builds.html">Builds</a>
+      <a href="../docs.html">Docs</a>
+      <a href="../projects.html">Projects</a>
+      <a href="index.html" aria-current="page">Help</a>
+      <a href="https://t.me/WildKernels" target="_blank" rel="noopener">Telegram</a>
+    </nav>
+    <a class="btn primary sm" href="../builds.html">Downloads</a>
+  </div>
+</header>
+
+<div class="wrap page-head">
+  <p class="kicker">Help</p>
+  <h1>What the file names mean</h1>
+  <p>A release carries three kinds of file. The name tells you which is which before you download anything.</p>
+</div>
+
+<div class="wrap docs-layout">
+  <nav class="toc" aria-label="Contents">
+<h4>On this page</h4><ol>
+<li><a href="#images">Kernel images</a></li>
+<li><a href="#managers">Manager apps</a></li>
+<li><a href="#modules">Modules</a></li>
+</ol>
+  </nav>
+  <div class="doc-body">
+
+    <section>
+      <h2 id="images">Kernel images</h2>
+      <p>End in <code>.zip</code> and carry the full kernel version. These are the thing you flash.</p>
+<pre><code>6.1.162-android14-2026-03-KernelSU-Next-AnyKernel3.zip</code></pre>
+      <p>Version, Android target, patch month, root flavour, and packaging (<code>AnyKernel3</code> means it patches your boot image on-device rather than shipping a whole <code>boot.img</code>).</p>
+      <div class="callout">
+        <p><strong>Caution.</strong> Flashing a kernel can brick the device. Keep an untouched <code>boot.img</code> you can fastboot back.</p>
+      </div>
+
+      <h2 id="managers">Manager apps</h2>
+      <p>End in <code>.apk</code>. These are the root manager app, installed <em>after</em> the kernel and matched to its flavour.</p>
+<pre><code>KernelSU_Next_v3.4.2-198-g7ccf6147_33553-release.apk</code></pre>
+      <p>The version block is the manager's own build: release tag, commits past it, short hash, then the manager version code. A <code>-spoofed</code> variant reports a different version code on purpose.</p>
+
+      <h2 id="modules">Modules</h2>
+      <p>Also <code>.zip</code>, but named after what they do rather than a kernel version.</p>
+<pre><code>NoMount-Metamodule.zip</code></pre>
+      <p>Metamodules enable module mounting alongside root. They are optional and installed from inside the manager. See <a href="../docs.html#postinstall">Docs → Post-install</a>.</p>
+    </section>
+
+  </div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <span>Wild Kernels · GPL-3.0 · built in public</span>
+    <span class="links">
+      <a href="https://t.me/WildKernels" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://github.com/WildKernels" target="_blank" rel="noopener">GitHub</a>
+      <a href="../builds.html">Builds</a>
+      <a href="../docs.html">Docs</a>
+    </span>
+  </div>
+</footer>
+
+<script src="../stats.js"></script>
+<script src="../assets/showcase.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which build do I need? — Wild Kernels</title>
+<meta name="description" content="How to match a Wild Kernels build to your phone: kernel line and Android GKI target from uname -r, plus the root flavour your manager speaks.">
+<meta name="theme-color" content="#04100d">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/showcase.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="../index.html"><img src="https://github.com/WildKernels.png?size=96" alt="Wild Kernels" width="40" height="40" onerror="this.src='../logo.jpg'">Wild Kernels</a>
+    <nav>
+      <a href="../builds.html">Builds</a>
+      <a href="../docs.html">Docs</a>
+      <a href="../projects.html">Projects</a>
+      <a href="index.html" aria-current="page">Help</a>
+      <a href="https://t.me/WildKernels" target="_blank" rel="noopener">Telegram</a>
+    </nav>
+    <a class="btn primary sm" href="../builds.html">Downloads</a>
+  </div>
+</header>
+
+<div class="wrap page-head">
+  <p class="kicker">Help</p>
+  <h1>Which build do I need?</h1>
+  <p>Two things decide whether a build boots: the kernel line and Android target your phone is running, and the root flavour your manager speaks.</p>
+</div>
+
+<div class="wrap docs-layout">
+  <nav class="toc" aria-label="Contents">
+<h4>On this page</h4><ol>
+<li><a href="#kernel">Match the kernel, not Android</a></li>
+<li><a href="#root">Match the root flavour</a></li>
+<li><a href="#stuck">If nothing matches</a></li>
+</ol>
+  </nav>
+  <div class="doc-body">
+
+    <section>
+      <h2 id="kernel">Match the kernel, not Android</h2>
+      <p>Run this on the phone, in a terminal app or over adb:</p>
+<pre><code>uname -r</code></pre>
+      <p>It prints something like <code>6.1.157-android14-g1234abcd</code>. The first two numbers and the <code>androidNN</code> segment are what you match.</p>
+      <ul class="chk">
+        <li>The kernel line — <code>5.10</code>, <code>5.15</code>, <code>6.1</code>, <code>6.6</code> or <code>6.12</code> — must match.</li>
+        <li>The <code>androidNN</code> segment must match.</li>
+        <li>The root flavour must match the manager you will install.</li>
+      </ul>
+      <p>Then find that build in the <a href="../builds.html">build browser</a>. See <a href="kernel-version.html">kernel version explained</a> for what each segment means.</p>
+
+      <h2 id="root">Match the root flavour</h2>
+      <p>Every image is stamped with one root implementation. The manager on your phone must speak the same one:</p>
+      <table>
+        <thead>
+          <tr><th>Build flavour</th><th>Manager to install</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>KernelSU</td><td>KernelSU</td></tr>
+          <tr><td>KernelSU-Next</td><td>KernelSU-Next</td></tr>
+          <tr><td>ReSukiSU</td><td>ReSukiSU / SukiSU</td></tr>
+          <tr><td>BakaSU</td><td>BakaSU</td></tr>
+          <tr><td>No Root</td><td>None — no manager</td></tr>
+        </tbody>
+      </table>
+      <p>Grab the matching <code>manager-apk</code> from the same release page as the kernel. Install steps are in <a href="../docs.html#postinstall">Docs → Post-install</a>.</p>
+
+      <h2 id="stuck">If nothing matches</h2>
+      <p>If no published build matches your kernel line and Android target, your device is outside the prebuilt range. Ask before flashing something close — the wrong <code>androidNN</code> is the most common cause of a bootloop.</p>
+      <p>Bring the output of <code>uname -r</code> and your device model to the <a href="https://t.me/WildKernels">Telegram group</a>.</p>
+    </section>
+
+  </div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <span>Wild Kernels · GPL-3.0 · built in public</span>
+    <span class="links">
+      <a href="https://t.me/WildKernels" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://github.com/WildKernels" target="_blank" rel="noopener">GitHub</a>
+      <a href="../builds.html">Builds</a>
+      <a href="../docs.html">Docs</a>
+    </span>
+  </div>
+</footer>
+
+<script src="../stats.js"></script>
+<script src="../assets/showcase.js"></script>
+</body>
+</html>

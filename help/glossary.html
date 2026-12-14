@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary — Wild Kernels</title>
+<meta name="description" content="Wild Kernels glossary: GKI, KMI, sublevel, LTS, AnyKernel3, boot.img, uname, KernelSU, SUSFS, metamodule, bootloop.">
+<meta name="theme-color" content="#04100d">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/showcase.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="../index.html"><img src="https://github.com/WildKernels.png?size=96" alt="Wild Kernels" width="40" height="40" onerror="this.src='../logo.jpg'">Wild Kernels</a>
+    <nav>
+      <a href="../builds.html">Builds</a>
+      <a href="../docs.html">Docs</a>
+      <a href="../projects.html">Projects</a>
+      <a href="index.html" aria-current="page">Help</a>
+      <a href="https://t.me/WildKernels" target="_blank" rel="noopener">Telegram</a>
+    </nav>
+    <a class="btn primary sm" href="../builds.html">Downloads</a>
+  </div>
+</header>
+
+<div class="wrap page-head">
+  <p class="kicker">Help</p>
+  <h1>Glossary</h1>
+  <p>The short words that show up in every release note and support thread.</p>
+</div>
+
+<div class="wrap docs-layout">
+  <nav class="toc" aria-label="Contents">
+<h4>On this page</h4><ol>
+<li><a href="#build">Kernel and build terms</a></li>
+<li><a href="#root">Root and hiding terms</a></li>
+</ol>
+  </nav>
+  <div class="doc-body">
+
+    <section>
+      <h2 id="build">Kernel and build terms</h2>
+      <table>
+        <tbody>
+          <tr><td><strong>GKI</strong></td><td>Generic Kernel Image. Android's split where the core kernel is built once and device-specific code lives in vendor modules.</td></tr>
+          <tr><td><strong>KMI</strong></td><td>Kernel Module Interface. The stable symbol interface between a GKI kernel and vendor modules.</td></tr>
+          <tr><td><strong>Sublevel</strong></td><td>The third number in a kernel version — the <code>197</code> in <code>5.15.197</code>. Also called the patch version.</td></tr>
+          <tr><td><strong>LTS</strong></td><td>Long Term Support. A kernel branch that keeps receiving upstream stable backports.</td></tr>
+          <tr><td><strong>AnyKernel3</strong></td><td>An installer format that patches the boot image on-device instead of shipping a full <code>boot.img</code>.</td></tr>
+          <tr><td><strong>boot.img</strong></td><td>The Android boot partition. Flashing a kernel replaces it — which is why you keep a stock copy to restore.</td></tr>
+          <tr><td><strong>uname -r</strong></td><td>The command that prints your running kernel version. The fastest way to find out what you have.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="root">Root and hiding terms</h2>
+      <table>
+        <tbody>
+          <tr><td><strong>KernelSU</strong></td><td>Kernel-based root: <code>su</code> and root management handled in kernel space rather than by patching userspace.</td></tr>
+          <tr><td><strong>Root flavour</strong></td><td>Which root implementation a build carries. The manager must match it.</td></tr>
+          <tr><td><strong>SUSFS</strong></td><td>A root-hiding patch set. Hides root and modules from apps that look for them.</td></tr>
+          <tr><td><strong>Metamodule</strong></td><td>A module that enables or changes how other modules mount. <code>NoMount</code> and <code>Mountify</code> are the common ones.</td></tr>
+          <tr><td><strong>Kernel Flasher</strong></td><td>An app that flashes an AnyKernel3 zip from the phone itself, no PC required.</td></tr>
+          <tr><td><strong>Bootloop</strong></td><td>The device fails to reach the launcher. Usually a wrong kernel line or <code>androidNN</code>; fixed by restoring the stock boot image.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <span>Wild Kernels · GPL-3.0 · built in public</span>
+    <span class="links">
+      <a href="https://t.me/WildKernels" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://github.com/WildKernels" target="_blank" rel="noopener">GitHub</a>
+      <a href="../builds.html">Builds</a>
+      <a href="../docs.html">Docs</a>
+    </span>
+  </div>
+</footer>
+
+<script src="../stats.js"></script>
+<script src="../assets/showcase.js"></script>
+</body>
+</html>

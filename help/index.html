@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help — Wild Kernels</title>
+<meta name="description" content="Pick the right Wild Kernels build: kernel version anatomy, choosing a build, file names and a glossary.">
+<meta name="theme-color" content="#04100d">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/showcase.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="../index.html"><img src="https://github.com/WildKernels.png?size=96" alt="Wild Kernels" width="40" height="40" onerror="this.src='../logo.jpg'">Wild Kernels</a>
+    <nav>
+      <a href="../builds.html">Builds</a>
+      <a href="../docs.html">Docs</a>
+      <a href="../projects.html">Projects</a>
+      <a href="index.html" aria-current="page">Help</a>
+      <a href="https://t.me/WildKernels" target="_blank" rel="noopener">Telegram</a>
+    </nav>
+    <a class="btn primary sm" href="../builds.html">Downloads</a>
+  </div>
+</header>
+
+<div class="wrap page-head">
+  <p class="kicker">Help</p>
+  <h1>Help</h1>
+  <p>Short answers to the questions that come up before a flash: what the version string means, which build your phone needs, and what each file in a release actually is.</p>
+</div>
+
+<div class="wrap">
+  <div class="cards">
+    <a class="card" href="kernel-version.html">
+      <h3>Kernel version explained</h3>
+      <p>What every segment of <code>5.15.197-android13-8-00005-g2d8ad9139b89-ab15063902</code> means, and why <code>android13</code> is not your Android version.</p>
+      <span class="go">read →</span>
+    </a>
+    <a class="card" href="choosing-a-build.html">
+      <h3>Which build do I need?</h3>
+      <p>The two checks that decide whether a build boots: the kernel line and Android target from <code>uname -r</code>, and the root flavour your manager speaks.</p>
+      <span class="go">read →</span>
+    </a>
+    <a class="card" href="file-names.html">
+      <h3>What the file names mean</h3>
+      <p>Telling a flashable kernel zip from a manager APK and a metamodule, by the shape of the file name alone.</p>
+      <span class="go">read →</span>
+    </a>
+    <a class="card" href="glossary.html">
+      <h3>Glossary</h3>
+      <p>GKI, KMI, AnyKernel3, SUSFS, metamodule — the short words that show up in every release note.</p>
+      <span class="go">read →</span>
+    </a>
+  </div>
+
+  <div class="callout note" style="margin-top:28px">
+    <p><strong>Installing?</strong> The step-by-step flashing guides live in <a href="../docs.html">Docs</a>. If a build still will not boot, ask in the <a href="https://t.me/WildKernels">Telegram group</a> with the output of <code>uname -r</code> and the file name you tried.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <span>Wild Kernels · GPL-3.0 · built in public</span>
+    <span class="links">
+      <a href="https://t.me/WildKernels" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://github.com/WildKernels" target="_blank" rel="noopener">GitHub</a>
+      <a href="../builds.html">Builds</a>
+      <a href="../docs.html">Docs</a>
+    </span>
+  </div>
+</footer>
+
+<script src="../stats.js"></script>
+<script src="../assets/showcase.js"></script>
+</body>
+</html>
