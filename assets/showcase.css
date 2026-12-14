@@ -147,6 +147,8 @@ footer{border-top:1px solid var(--line);padding-block:34px 44px;font-size:13.5px
 .doc-body{min-width:0;max-width:74ch}
 .doc-body section{padding:0 0 34px;margin-bottom:34px;border-top:0;border-bottom:1px solid var(--line)}
 .doc-body section:last-child{border-bottom:0}
+/* keep jumped-to anchors clear of the sticky header */
+.doc-body h2[id],.doc-body h3[id],section[id]{scroll-margin-top:96px}
 .doc-body h2{font-family:var(--s);font-size:clamp(24px,2.8vw,32px);font-weight:600;letter-spacing:-.03em;line-height:1.15}
 .doc-body h2+.dek{font-family:var(--m);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim-2);margin:8px 0 20px}
 .doc-body h3{font-family:var(--s);font-size:18px;font-weight:600;letter-spacing:-.015em;margin:28px 0 10px}

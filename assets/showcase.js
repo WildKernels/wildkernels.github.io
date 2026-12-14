@@ -244,15 +244,41 @@
 
   /* ---------- docs: TOC highlight ---------- */
   var toc = $$(".toc a[href^='#']");
-  if (toc.length && "IntersectionObserver" in window) {
+  if (toc.length) {
     var heads = toc.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        toc.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id); });
-      });
-    }, { rootMargin: "-15% 0px -70% 0px" });
-    heads.forEach(function (h) { if (h) io.observe(h); });
+    var setOn = function (id) {
+      toc.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + id); });
+    };
+    var spy = function () {
+      var line = window.pageYOffset + 140; /* just under the sticky header */
+      var idx = -1;
+      for (var i = 0; i < heads.length; i++) {
+        if (heads[i] && heads[i].getBoundingClientRect().top + window.pageYOffset <= line) idx = i;
+      }
+      /* the last section is often too short to ever reach the line,
+         so at the bottom of the page the last entry is the active one */
+      if (window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4) {
+        idx = heads.length - 1;
+      }
+      if (idx < 0) idx = 0;
+      setOn(heads[idx] ? heads[idx].id : "");
+    };
+    var pending = false;
+    window.addEventListener("scroll", function () {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(function () { spy(); pending = false; });
+    }, { passive: true });
+    window.addEventListener("resize", spy);
+    window.addEventListener("hashchange", function () {
+      var id = location.hash.slice(1);
+      if (id) setOn(id);
+      setTimeout(spy, 80);
+    });
+    toc.forEach(function (a) {
+      a.addEventListener("click", function () { setOn(a.getAttribute("href").slice(1)); });
+    });
+    spy();
   }
 
   /* ---------- copy buttons ---------- */
