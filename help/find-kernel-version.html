@@ -37,10 +37,10 @@
 <div class="wrap docs-layout">
   <nav class="toc" aria-label="Contents">
 <h4>On this page</h4><ol>
+<li><a href="#settings">Device settings</a></li>
 <li><a href="#manager">KernelSU Manager</a></li>
 <li><a href="#adb">ADB</a></li>
 <li><a href="#termux">Termux</a></li>
-<li><a href="#settings">Device settings</a></li>
 </ol>
   </nav>
   <div class="doc-body">
@@ -48,23 +48,9 @@
     <section>
       <p>The string you are looking for starts with a Linux version and an <code>androidNN</code> target, for example <code>6.1.172-android14-Wild</code>. The two things you need out of it are the <b>kernel line</b> (<code>5.10</code>, <code>5.15</code>, <code>6.1</code>, <code>6.6</code> or <code>6.12</code>) and the <code>androidNN</code> segment. Once you have it, match it to a build in the <a href="../builds.html">build browser</a> or read <a href="kernel-version.html">kernel version explained</a>.</p>
 
-      <h2 id="manager">KernelSU Manager</h2>
-      <p>If you already run a KernelSU-based manager — KernelSU, KernelSU-Next, BakaSU or ReSukiSU — open it. The home screen shows the kernel that is currently running, e.g. <code>6.1.172-android14-Wild</code>.</p>
-      <p>That is the same string <code>uname -r</code> returns, so you can read the kernel line and <code>androidNN</code> straight off it.</p>
-      <div class="callout note">
-        <p><strong>Watch out.</strong> The manager also shows its own version code (a number like <code>31000</code>) and whether it is <em>Working</em>. That is the manager's version, not the kernel's — do not use it to pick a build.</p>
+      <div class="callout">
+        <p><strong>Careful.</strong> The <b>Android version</b> in Settings is a different number. Picking a build from the Android version instead of the kernel version is the most common way people flash the wrong image.</p>
       </div>
-      <p>No manager installed yet? Use one of the methods below.</p>
-
-      <h2 id="adb">ADB</h2>
-      <p>From a computer with the phone plugged in and USB debugging enabled:</p>
-<pre><code>adb shell uname -r</code></pre>
-      <p>It prints the running kernel, e.g. <code>6.1.172-android14-Wild</code>. Useful when the phone will not boot a manager, or when you are checking before a flash.</p>
-
-      <h2 id="termux">Termux</h2>
-      <p>No computer needed. Install <a href="https://f-droid.org/packages/com.termux/">Termux</a>, open it and run:</p>
-<pre><code>uname -r</code></pre>
-      <p><code>uname -a</code> prints the full build string if you need more than the version. This is the same command the kernel itself reports, so it always matches what the device is really running.</p>
 
       <h2 id="settings">Device settings</h2>
       <p>Android exposes it in Settings, though the path moves between vendors:</p>
@@ -78,9 +64,24 @@
           <tr><td>OnePlus / Oppo / Realme</td><td>Settings → About device → Version → <b>Kernel version</b></td></tr>
         </tbody>
       </table>
-      <div class="callout">
-        <p><strong>Careful.</strong> The <b>Android version</b> on that same screen is a different number. Picking a build from the Android version instead of the kernel version is the most common way people flash the wrong image.</p>
+
+      <h2 id="manager">KernelSU Manager</h2>
+      <p>If you already run a KernelSU-based manager — KernelSU, KernelSU-Next, BakaSU or ReSukiSU — open it. The home screen shows the kernel that is currently running, e.g. <code>6.1.172-android14-Wild</code>.</p>
+      <p>That is the same string <code>uname -r</code> returns, so you can read the kernel line and <code>androidNN</code> straight off it.</p>
+      <div class="callout note">
+        <p><strong>Watch out.</strong> The manager also shows its own version code (a number like <code>31000</code>) and whether it is <em>Working</em>. That is the manager's version, not the kernel's — do not use it to pick a build.</p>
       </div>
+      <p>No manager installed yet? Use one of the other methods.</p>
+
+      <h2 id="adb">ADB</h2>
+      <p>From a computer with the phone plugged in and USB debugging enabled:</p>
+<pre><code>adb shell uname -r</code></pre>
+      <p>It prints the running kernel, e.g. <code>6.1.172-android14-Wild</code>. Useful when the phone will not boot a manager, or when you are checking before a flash.</p>
+
+      <h2 id="termux">Termux</h2>
+      <p>No computer needed. Install <a href="https://f-droid.org/packages/com.termux/">Termux</a>, open it and run:</p>
+<pre><code>uname -r</code></pre>
+      <p><code>uname -a</code> prints the full build string if you need more than the version. This is the same command the kernel itself reports, so it always matches what the device is really running.</p>
 
     </section>
 
