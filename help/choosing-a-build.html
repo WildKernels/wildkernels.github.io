@@ -49,10 +49,10 @@
       <h2 id="kernel">Match the kernel, not Android</h2>
       <p>Run this on the phone, in a terminal app or over adb:</p>
 <pre><code>uname -r</code></pre>
-      <p>It prints something like <code>6.1.157-android14-g1234abcd</code>. The first two numbers and the <code>androidNN</code> segment are what you match.</p>
+      <p>It prints something like <code>6.1.157-android14-g1234abcd</code>. The first two numbers and the <code>android14</code> segment are what you match.</p>
       <ul class="chk">
         <li>The kernel line — <code>5.10</code>, <code>5.15</code>, <code>6.1</code>, <code>6.6</code> or <code>6.12</code> — must match.</li>
-        <li>The <code>androidNN</code> segment must match.</li>
+        <li>The <code>android14</code> segment must match.</li>
         <li>The root flavour must match the manager you will install.</li>
       </ul>
       <p>Then find that build in the <a href="../builds.html">build browser</a>. See <a href="kernel-version.html">kernel version explained</a> for what each segment means.</p>
@@ -74,7 +74,7 @@
       <p>Grab the matching <code>manager-apk</code> from the same release page as the kernel. Install steps are in <a href="../docs.html#postinstall">Docs → Post-install</a>.</p>
 
       <h2 id="stuck">If nothing matches</h2>
-      <p>If no published build matches your kernel line and Android target, your device is outside the prebuilt range. Ask before flashing something close — the wrong <code>androidNN</code> is the most common cause of a bootloop.</p>
+      <p>If no published build matches your kernel line and Android target, your device is outside the prebuilt range. Ask before flashing something close — the wrong Android target is the most common cause of a bootloop.</p>
       <p>Bring the output of <code>uname -r</code> and your device model to the <a href="https://t.me/WildKernelsTG">Telegram group</a>.</p>
     </section>
 

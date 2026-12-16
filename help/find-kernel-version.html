@@ -47,7 +47,7 @@
   <div class="doc-body">
 
     <section>
-      <p>The string you are looking for starts with a Linux version and an <code>androidNN</code> target, for example <code>6.1.172-android14-Wild</code>. The two things you need out of it are the <b>kernel line</b> (<code>5.10</code>, <code>5.15</code>, <code>6.1</code>, <code>6.6</code> or <code>6.12</code>) and the <code>androidNN</code> segment. Once you have it, match it to a build in the <a href="../builds.html">build browser</a> or read <a href="kernel-version.html">kernel version explained</a>.</p>
+      <p>The string you are looking for starts with a Linux version and an Android target, for example <code>6.1.172-android14-Wild</code>. The two things you need out of it are the <b>kernel line</b> (<code>5.10</code>, <code>5.15</code>, <code>6.1</code>, <code>6.6</code> or <code>6.12</code>) and the <code>android14</code> segment. Once you have it, match it to a build in the <a href="../builds.html">build browser</a> or read <a href="kernel-version.html">kernel version explained</a>.</p>
 
       <div class="callout">
         <p><strong>Careful.</strong> The <b>Android version</b> in Settings is a different number. Picking a build from the Android version instead of the kernel version is the most common way people flash the wrong image.</p>
@@ -68,7 +68,7 @@
 
       <h2 id="manager">KernelSU Manager</h2>
       <p>If you already run a KernelSU-based manager — KernelSU, KernelSU-Next, BakaSU or ReSukiSU — open it. The home screen shows the kernel that is currently running, e.g. <code>6.1.172-android14-Wild</code>.</p>
-      <p>That is the same string <code>uname -r</code> returns, so you can read the kernel line and <code>androidNN</code> straight off it.</p>
+      <p>That is the same string <code>uname -r</code> returns, so you can read the kernel line and the Android target straight off it.</p>
       <div class="callout note">
         <p><strong>Watch out.</strong> The manager also shows its own version code (a number like <code>31000</code>) and whether it is <em>Working</em>. That is the manager's version, not the kernel's — do not use it to pick a build.</p>
       </div>
