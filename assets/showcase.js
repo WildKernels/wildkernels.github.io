@@ -180,6 +180,23 @@
       });
     }
 
+    // numeric key for 'newest version': uses the kernel version where there is
+    // one (GKI, OnePlus), else the One UI / LOS version (Samsung); ties fall back
+    // to the build number so Samsung 35306 sorts above 32761
+    function verKey(a) {
+      var v = a.version || a.oneui || a.los || "";
+      var nums = String(v).match(/\d+/g);
+      return nums ? nums.map(Number) : [0];
+    }
+    function cmpVer(x, y) {
+      var n = Math.max(x.length, y.length);
+      for (var i = 0; i < n; i++) {
+        var d = (y[i] || 0) - (x[i] || 0);
+        if (d) return d;
+      }
+      return 0;
+    }
+
     function rows() {
       var q = state.q.trim().toLowerCase();
       var out = assets().filter(function (a) {
@@ -196,7 +213,16 @@
       });
       if (state.sort === "name") out.sort(function (a, b) { return a.name.localeCompare(b.name); });
       else if (state.sort === "new") out.sort(function (a, b) {
-        return (b.version || b.at).localeCompare(a.version || a.at, undefined, { numeric: true });
+        // newest release first, then highest kernel/One UI version, then the
+        // manager build number, then the file name — one ordering that works on
+        // every repo tab and on All
+        var d = String(b.at || "").localeCompare(String(a.at || ""));
+        if (d) return d;
+        d = cmpVer(verKey(a), verKey(b));
+        if (d) return d;
+        d = (Number(b.build) || 0) - (Number(a.build) || 0);
+        if (d) return d;
+        return a.name.localeCompare(b.name);
       });
       else out.sort(function (a, b) { return b.dl - a.dl || a.name.localeCompare(b.name); });
       return out;
@@ -221,8 +247,9 @@
         var meta = [];
         if (a.version && !a.no_meta) meta.push('<span class="v">' + esc(a.version) + "</span>");
         if (a.android) meta.push(esc(a.android));
-        if (a.oneui) meta.push("One UI " + esc(a.oneui));
-        if (a.device && !a.no_meta) meta.push(esc(a.device));
+        if (a.oneui) meta.push("One UI: " + esc(a.oneui));
+        if (a.los) meta.push("LOS: " + esc(a.los));
+        if (a.device && !a.no_meta) meta.push((a.oneui || a.los ? "Model: " : "") + esc(a.device));
         if (a.channel) meta.push(esc(a.channel));
         if (a.susfs) meta.push(esc(a.susfs));
         if (a.kind === "manager") meta.push((a.spoofed ? "spoofed" : "normal") + " · " + esc(a.abi || ""));

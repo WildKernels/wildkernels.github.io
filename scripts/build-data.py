@@ -52,9 +52,19 @@ def classify(repo, name):
                         build=m.group(6), susfs=m.group(7))
         return dict(kind="other")
     if repo == "samsung":
-        m = re.match(r"^(SM-\w+)-Oneui([\d.]+)-KSUN(\d+)-SUSFS(.*)-AnyKernel3\.zip$", n)
+        # SM-A055F-Oneui7-BAKASU35306-SUSFS-... -AnyKernel3.zip
+        # SM-A146P-Oneui7-Mediatek-KSU32761-SUSFS-...-AnyKernel3.zip
+        # SM-A556X-LOS24.0-KSUN33760-SUSFS-...-AnyKernel3.zip
+        m = re.match(r"^(SM-[A-Za-z0-9]+)-(Oneui|LOS)([\d.]+)(?:-[A-Za-z]+)?-(BAKASU|KSU|KSUN)(\d+)-SUSFS(.*)-AnyKernel3\.zip$", n)
         if m:
-            return dict(kind="kernel", device=m.group(1), oneui=m.group(2), root="KSUN " + m.group(3))
+            model, ui, ver, flavour, build, tail = m.groups()
+            d = dict(kind="kernel", device=model, build=build,
+                     root={"BAKASU": "BakaSU", "KSU": "KernelSU", "KSUN": "KernelSU-Next"}[flavour])
+            if ui == "Oneui":
+                d["oneui"] = ver
+            else:
+                d["los"] = ver
+            return d
         return dict(kind="other")
     if repo == "sultan":
         m = re.match(r"^(.+)-a(\d+)-(stock|wksu-susfs)-anykernel3-(v[\d.]+-r\d+)\.zip$", n)
