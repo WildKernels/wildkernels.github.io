@@ -61,7 +61,7 @@ def classify(repo, name):
         if m:
             return dict(kind="kernel", device=m.group(1), os="Android " + m.group(2),
                         root=("Wild KSU + SUSFS" if m.group(3) == "wksu-susfs" else "Stock"),
-                        version=m.group(4))
+                        version=m.group(4), no_meta=True)
         return dict(kind="other")
     return dict(kind="other")
 

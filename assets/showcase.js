@@ -219,15 +219,15 @@
 
       grid.innerHTML = all.slice(0, state.limit).map(function (a) {
         var meta = [];
-        if (a.version) meta.push('<span class="v">' + esc(a.version) + "</span>");
+        if (a.version && !a.no_meta) meta.push('<span class="v">' + esc(a.version) + "</span>");
         if (a.android) meta.push(esc(a.android));
         if (a.oneui) meta.push("One UI " + esc(a.oneui));
-        if (a.device) meta.push(esc(a.device));
+        if (a.device && !a.no_meta) meta.push(esc(a.device));
         if (a.channel) meta.push(esc(a.channel));
         if (a.susfs) meta.push(esc(a.susfs));
         if (a.kind === "manager") meta.push((a.spoofed ? "spoofed" : "normal") + " · " + esc(a.abi || ""));
         if (a.kind === "module") meta.push("meta module");
-        meta.push('<span class="r">' + esc(a.root || a.kind) + "</span>");
+        if (!a.no_meta) meta.push('<span class="r">' + esc(a.root || a.kind) + "</span>");
         meta.push('<span class="s">' + size(a.size) + " · " + fmt(a.dl) + " ↓</span>");
         return '<article class="bitem">' +
           '<span class="fname">' + mark(a.name) + "</span>" +
