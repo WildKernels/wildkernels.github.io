@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Builds — Wild Kernels</title>
-<meta name="description" content="Browse every Wild Kernels build: GKI kernels from 5.10 to 6.12, OnePlus, Samsung and Sultan/Pixel trees, with matching manager APKs.">
+<meta name="description" content="Browse every Wild Kernels build: GKI kernels from 5.10 to 6.18, OnePlus, Samsung and Sultan/Pixel trees, with matching manager APKs.">
 <meta name="theme-color" content="#04100d">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/showcase.css?v=14">
+<link rel="stylesheet" href="assets/showcase.css?v=16">
 </head>
 <body>
 
@@ -32,7 +32,13 @@
 <div class="wrap page-head">
   <p class="kicker">Build browser</p>
   <h1>Every image we ship.</h1>
-  <p>Pulled from the live release asset lists. Pick a tree, narrow by kernel line or device, and take the zip. Sizes and download counts come straight from GitHub.</p>
+  <p>Pulled from the live release asset lists. Pick a tree, narrow by kernel version or device, and take the zip. Sizes and download counts come straight from GitHub.</p>
+</div>
+
+<div class="wrap">
+  <div class="callout note" style="margin-top:22px">
+    <p><strong>Heads up.</strong> The <code>androidNN</code> in a kernel name is the kernel's GKI target, <b>not</b> your phone's Android version — a phone on Android 16 can still run an <code>android14</code> kernel. Match the kernel version from <code>uname -r</code>. <a href="help/kernel-version.html#android">More on this</a></p>
+  </div>
 </div>
 
 <div class="wrap">
@@ -45,8 +51,7 @@
   </div>
 
   <div class="filters">
-    <div class="field"><label for="f1" id="l1">Kernel line</label><select id="f1"></select></div>
-    <div class="field"><label for="f2" id="l2">Android target</label><select id="f2"></select></div>
+    <div class="field"><label for="f1" id="l1">Kernel Version</label><select id="f1"></select></div>
     <div class="field"><label for="froot" id="lroot">Root flavor</label><select id="froot"></select></div>
     <div class="field wide"><label for="q">Find in file names</label><input id="q" type="search" placeholder="e.g. 6.12 android16" autocomplete="off"></div>
   </div>
@@ -67,7 +72,7 @@
   <div class="bgrid" id="bgrid"></div>
   <div class="empty-state" id="empty" hidden>
     <h3>Nothing matches those filters</h3>
-    <p>Try a wider kernel line, or clear the search field.</p>
+    <p>Try a different kernel version, or clear the search field.</p>
   </div>
   <div class="more" id="more" hidden><button class="btn">load more</button></div>
 </div>
@@ -84,8 +89,8 @@
   </div>
 </footer>
 
-<script src="data.js?v=14"></script>
-<script src="stats.js?v=14"></script>
-<script src="assets/showcase.js?v=14"></script>
+<script src="data.js?v=16"></script>
+<script src="stats.js?v=16"></script>
+<script src="assets/showcase.js?v=16"></script>
 </body>
 </html>

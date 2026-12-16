@@ -76,17 +76,17 @@
     var D = window.WK;
 
     var LABELS = {
-      all: { f1: "Kernel line", f2: "Android target", root: "Root flavor" },
-      gki: { f1: "Kernel line", f2: "Android target", root: "Root flavor" },
-      oneplus: { f1: "Device", f2: "Android target", root: "Root" },
-      samsung: { f1: "Device model", f2: "One UI", root: "" },
-      sultan: { f1: "Device", f2: "Android target", root: "Build" }
+      all: { f1: "Kernel Version", root: "Root flavor" },
+      gki: { f1: "Kernel Version", root: "Root flavor" },
+      oneplus: { f1: "Device", root: "Root" },
+      samsung: { f1: "Device model", root: "" },
+      sultan: { f1: "Device", root: "Build" }
     };
-    var state = { repo: "all", f1: "", f2: "", root: "", q: "", limit: 24, sort: "dl" };
+    var state = { repo: "all", f1: "", root: "", q: "", limit: 24, sort: "dl" };
     var el = {
-      tabs: $("#repo-tabs"), f1: $("#f1"), f2: $("#f2"), root: $("#froot"), q: $("#q"),
+      tabs: $("#repo-tabs"), f1: $("#f1"), root: $("#froot"), q: $("#q"),
       count: $("#count"), release: $("#release-meta"), more: $("#more"), empty: $("#empty"),
-      l1: $("#l1"), l2: $("#l2"), sort: $("#sort"), clear: $("#clear")
+      l1: $("#l1"), sort: $("#sort"), clear: $("#clear")
     };
 
     var assets = function () {
@@ -97,8 +97,12 @@
       }
       return D.repos[state.repo].assets;
     };
-    var f1v = function (a) { return a.line || a.device || ""; };
-    var f2v = function (a) { return a.android || (a.oneui ? "One UI " + a.oneui : "") || ""; };
+    // kernel tabs: one entry per line + Android target, e.g. "5.10-android12";
+    // device tabs: the device name
+    var f1v = function (a) {
+      if (a.line) return a.line + (a.android ? "-" + a.android : "");
+      return a.device || "";
+    };
 
     function uniq(list) {
       var seen = {}, out = [];
@@ -125,22 +129,16 @@
     function sync() {
       var L = LABELS[state.repo];
       el.l1.textContent = L.f1;
-      el.l2.textContent = L.f2;
       var f1vals = uniq(assets().map(f1v));
-      if (L.f1 === "Kernel line") {
-        // only real kernel lines here — device names belong to the device tabs
-        f1vals = f1vals.filter(function (v) { return /^\d+\.\d+$/.test(v); });
+      if (L.f1 === "Kernel Version") {
+        // line + Android target pairs, e.g. 5.10-android12 / 6.18-android17
+        f1vals = f1vals.filter(function (v) { return /^\d+\.\d+-android\d+$/.test(v); });
+        if (state.f1 && f1vals.indexOf(state.f1) < 0) {
+          f1vals.push(state.f1);
+          f1vals.sort(function (a, b) { return a.localeCompare(b, undefined, { numeric: true }); });
+        }
       }
       fillSelect(el.f1, f1vals, state.f1);
-      var f2vals = uniq(assets().map(f2v));
-      if (L.f2 === "Android target") {
-        // numbers only for Android targets; One UI versions live on the Samsung tab
-        f2vals = f2vals.filter(function (v) { return /^android\d+$/.test(v); });
-      }
-      fillSelect(el.f2, f2vals, state.f2, "All", function (v) {
-        var m = /^android(\d+)$/.exec(v);
-        return m ? m[1] : v;
-      });
       if (L.root) {
         el.root.parentElement.hidden = false;
         var rootVals = uniq(assets().map(function (a) { return a.root; }));
@@ -178,8 +176,13 @@
     function rows() {
       var q = state.q.trim().toLowerCase();
       var out = assets().filter(function (a) {
-        if (state.f1 && f1v(a) !== state.f1) return false;
-        if (state.f2 && f2v(a) !== state.f2) return false;
+        if (state.f1) {
+          var v = f1v(a);
+          var hit = v === state.f1;
+          /* older deep links (#line=5.10) still select a whole line */
+          if (!hit && state.f1.indexOf("-android") < 0 && a.line === state.f1) hit = true;
+          if (!hit) return false;
+        }
         if (state.root && a.root !== state.root) return false;
         if (q && a.name.toLowerCase().indexOf(q) === -1) return false;
         return true;
@@ -205,7 +208,7 @@
       el.count.innerHTML = "<b>" + fmt(all.length) + "</b> " + (all.length === 1 ? "file" : "files") +
         (all.length !== assets().length ? " of " + fmt(assets().length) : "");
       el.empty.hidden = all.length > 0;
-      if (el.clear) el.clear.hidden = !(state.f1 || state.f2 || state.root || state.q);
+      if (el.clear) el.clear.hidden = !(state.f1 || state.root || state.q);
 
       grid.innerHTML = all.slice(0, state.limit).map(function (a) {
         var meta = [];
@@ -234,7 +237,7 @@
     $$(".tab", el.tabs).forEach(function (t) {
       t.addEventListener("click", function () {
         state.repo = t.dataset.repo;
-        state.f1 = state.f2 = state.root = state.q = "";
+        state.f1 = state.root = state.q = "";
         state.limit = 24;
         el.q.value = "";
         $$(".tab", el.tabs).forEach(function (x) {
@@ -244,16 +247,16 @@
       });
     });
 
-    [el.f1, el.f2, el.root].forEach(function (sel) {
+    [el.f1, el.root].forEach(function (sel) {
       sel.addEventListener("change", function () {
-        state[sel.id === "f1" ? "f1" : sel.id === "f2" ? "f2" : "root"] = sel.value;
+        state[sel.id === "f1" ? "f1" : "root"] = sel.value;
         state.limit = 24; render();
       });
     });
     el.q.addEventListener("input", function () { state.q = el.q.value; state.limit = 24; render(); });
     el.sort.addEventListener("change", function () { state.sort = el.sort.value; render(); });
     if (el.clear) el.clear.addEventListener("click", function () {
-      state.f1 = state.f2 = state.root = state.q = "";
+      state.f1 = state.root = state.q = "";
       el.q.value = ""; state.limit = 24; sync(); render();
     });
     $("button", el.more).addEventListener("click", function () { state.limit += 24; render(); });
@@ -263,8 +266,8 @@
       var h = new URLSearchParams(location.hash.replace(/^#/, ""));
       if (!h.toString()) return;
       if (h.get("repo") && (h.get("repo") === "all" || D.repos[h.get("repo")])) state.repo = h.get("repo");
-      state.f1 = h.get("line") || "";
-      state.f2 = h.get("android") || "";
+      var _line = h.get("line") || "", _android = h.get("android") || "";
+      state.f1 = _line && _android ? _line + "-" + _android : _line;
       state.root = h.get("root") || "";
       state.q = h.get("q") || "";
       el.q.value = state.q;
