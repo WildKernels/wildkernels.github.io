@@ -57,19 +57,18 @@
       <p>Now plug the phone into the computer. A prompt appears on the phone asking to allow USB debugging — tick <strong>Always allow from this computer</strong> and hit Allow. The prompt sometimes only appears after the computer runs an <code>adb</code> command, so if you do not see it, run <code>adb devices</code> first.</p>
 
       <h2 id="setup">Install the tools</h2>
-      <p>You need the Android platform-tools package, which contains both <code>adb</code> and <code>fastboot</code>.</p>
+      <p>Download the official Android SDK Platform-Tools — it contains both <code>adb</code> and <code>fastboot</code>.</p>
       <table>
         <thead>
-          <tr><th>System</th><th>Command</th></tr>
+          <tr><th>System</th><th>Download</th></tr>
         </thead>
         <tbody>
-          <tr><td>Arch / CachyOS</td><td><code>sudo pacman -S android-tools</code></td></tr>
-          <tr><td>Debian / Ubuntu</td><td><code>sudo apt install adb fastboot</code></td></tr>
-          <tr><td>macOS</td><td><code>brew install android-platform-tools</code></td></tr>
-          <tr><td>Windows</td><td>Download the <a href="https://developer.android.com/tools/releases/platform-tools">platform-tools zip</a>, extract it, and add the folder to PATH.</td></tr>
+          <tr><td>Windows</td><td><a href="https://dl.google.com/android/repository/platform-tools-latest-windows.zip">platform-tools-latest-windows.zip</a></td></tr>
+          <tr><td>macOS</td><td><a href="https://dl.google.com/android/repository/platform-tools-latest-darwin.zip">platform-tools-latest-darwin.zip</a></td></tr>
+          <tr><td>Linux</td><td><a href="https://dl.google.com/android/repository/platform-tools-latest-linux.zip">platform-tools-latest-linux.zip</a></td></tr>
         </tbody>
       </table>
-      <p>The same zip is the official source for every platform if your package manager does not carry it.</p>
+      <p>Unzip it anywhere, then run <code>adb</code> and <code>fastboot</code> from that folder — or add the folder to your <code>PATH</code> so the commands work from any terminal. The links always point at the newest build; notes and downloads live at <a href="https://developer.android.com/tools/releases/platform-tools">developer.android.com/tools/releases/platform-tools</a>.</p>
 
       <h2 id="connect">Connect and verify</h2>
       <p>With the phone plugged in and USB debugging on:</p>
