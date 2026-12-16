@@ -30,6 +30,12 @@ def classify(repo, name):
             return dict(kind="kernel", line=".".join(ver.split(".")[:2]), android=andr,
                         version=ver + ("-lts" if lts else ""), root=root, date=date,
                         channel="LTS" if lts else "Sublevel")
+        # LTS builds carry no patch date: 6.1.182-android14-lts-KernelSU-Next-AnyKernel3.zip
+        m = re.match(r"^(\d+\.\d+\.\d+)-(android\d+)-lts-(.+?)-AnyKernel3\.zip$", n)
+        if m:
+            ver, andr, root = m.group(1), m.group(2), m.group(3)
+            return dict(kind="kernel", line=".".join(ver.split(".")[:2]), android=andr,
+                        version=ver + "-lts", root=root, channel="LTS")
         if n.endswith(".apk"):
             root = ("KernelSU-Next" if "KernelSU_Next" in n or "KernelSU-Next" in n
                     else "BakaSU" if "BakaSU" in n else "KernelSU")
