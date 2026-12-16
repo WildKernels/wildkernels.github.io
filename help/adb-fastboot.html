@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADB &amp; fastboot setup and usage — Wild Kernels</title>
+<meta name="description" content="How to enable USB debugging (ADB), install platform-tools, connect, and use the adb and fastboot commands for Android kernels.">
+<meta name="theme-color" content="#04100d">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/showcase.css?v=8">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="../index.html"><img src="https://github.com/WildKernels.png?size=96" alt="Wild Kernels" width="40" height="40" onerror="this.src='../logo.jpg'">Wild Kernels</a>
+    <nav>
+      <a href="../builds.html">Builds</a>
+      <a href="../docs.html">Docs</a>
+      <a href="../projects.html">Projects</a>
+      <a href="index.html" aria-current="page">Help</a>
+      <a href="https://t.me/WildKernels" target="_blank" rel="noopener">Telegram</a>
+    </nav>
+    <a class="btn primary sm" href="../builds.html">Downloads</a>
+  </div>
+</header>
+
+<div class="wrap page-head">
+  <p class="kicker">Help</p>
+  <h1>ADB &amp; fastboot setup and usage</h1>
+  <p>How to turn on USB debugging, install the tools, and talk to the phone from a computer — plus the commands you actually need for kernels.</p>
+</div>
+
+<div class="wrap docs-layout">
+  <nav class="toc" aria-label="Contents">
+<h4>On this page</h4><ol>
+<li><a href="#enable">How to enable ADB</a></li>
+<li><a href="#setup">Install the tools</a></li>
+<li><a href="#connect">Connect and verify</a></li>
+<li><a href="#adb">ADB commands</a></li>
+<li><a href="#fastboot">Fastboot</a></li>
+<li><a href="#wireless">Wireless ADB</a></li>
+<li><a href="#trouble">Troubleshooting</a></li>
+</ol>
+  </nav>
+  <div class="doc-body">
+
+    <section>
+      <h2 id="enable">How to enable ADB</h2>
+      <p>USB debugging is a hidden setting. Unlocking it takes two steps.</p>
+      <ol>
+        <li><strong>Unlock Developer options.</strong> <em>Settings → About phone → Build number</em> — tap it seven times. The phone confirms "You are a developer now". On some skins the build number lives under <em>About phone → Software information</em>.</li>
+        <li><strong>Turn on USB debugging.</strong> <em>Settings → System → Developer options → USB debugging</em>. On Samsung it is at the bottom of Developer options.</li>
+      </ol>
+      <p>Now plug the phone into the computer. A prompt appears on the phone asking to allow USB debugging — tick <strong>Always allow from this computer</strong> and hit Allow. The prompt sometimes only appears after the computer runs an <code>adb</code> command, so if you do not see it, run <code>adb devices</code> first.</p>
+      <div class="callout note">
+        <p><strong>Note.</strong> Developer options and USB debugging do not root the phone or trip any knobs by themselves — they only let a computer talk to it. You can turn USB debugging back off when you are done.</p>
+      </div>
+
+      <h2 id="setup">Install the tools</h2>
+      <p>You need the Android platform-tools package, which contains both <code>adb</code> and <code>fastboot</code>.</p>
+      <table>
+        <thead>
+          <tr><th>System</th><th>Command</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Arch / CachyOS</td><td><code>sudo pacman -S android-tools</code></td></tr>
+          <tr><td>Debian / Ubuntu</td><td><code>sudo apt install adb fastboot</code></td></tr>
+          <tr><td>macOS</td><td><code>brew install android-platform-tools</code></td></tr>
+          <tr><td>Windows</td><td>Download the <a href="https://developer.android.com/tools/releases/platform-tools">platform-tools zip</a>, extract it, and add the folder to PATH.</td></tr>
+        </tbody>
+      </table>
+      <p>The same zip is the official source for every platform if your package manager does not carry it.</p>
+
+      <h2 id="connect">Connect and verify</h2>
+      <p>With the phone plugged in and USB debugging on:</p>
+<pre><code>adb devices</code></pre>
+      <p>You should see the serial number followed by <code>device</code>. If it says <code>unauthorized</code>, accept the prompt on the phone. If it says <code>offline</code>, restart the daemon:</p>
+<pre><code>adb kill-server
+adb devices</code></pre>
+
+      <h2 id="adb">ADB commands</h2>
+      <p>Run from a terminal on the computer while the phone is connected.</p>
+      <table>
+        <thead>
+          <tr><th>Command</th><th>What it does</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>adb shell</code></td><td>Open a shell on the phone</td></tr>
+          <tr><td><code>adb shell uname -r</code></td><td>Print the running kernel version</td></tr>
+          <tr><td><code>adb shell getprop ro.product.device</code></td><td>Print the device codename</td></tr>
+          <tr><td><code>adb install app.apk</code></td><td>Install an APK</td></tr>
+          <tr><td><code>adb push file /sdcard/</code></td><td>Copy a file to the phone</td></tr>
+          <tr><td><code>adb pull /sdcard/file .</code></td><td>Copy a file off the phone</td></tr>
+          <tr><td><code>adb reboot</code></td><td>Reboot normally</td></tr>
+          <tr><td><code>adb reboot bootloader</code></td><td>Reboot straight into fastboot</td></tr>
+          <tr><td><code>adb reboot recovery</code></td><td>Reboot into recovery</td></tr>
+        </tbody>
+      </table>
+      <p>Use <code>adb shell uname -r</code> to read your kernel version — see <a href="find-kernel-version.html">how to find your kernel version</a>.</p>
+
+      <h2 id="fastboot">Fastboot</h2>
+      <p>Fastboot is the bootloader mode used to flash partitions. Get there from the phone with:</p>
+<pre><code>adb reboot bootloader</code></pre>
+      <p>Or manually: power the phone off, then hold <strong>Volume Down + Power</strong> (the exact combo varies by vendor). Confirm the computer sees it:</p>
+<pre><code>fastboot devices</code></pre>
+      <table>
+        <thead>
+          <tr><th>Command</th><th>What it does</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>fastboot boot boot.img</code></td><td>Boot an image once without writing it to the phone</td></tr>
+          <tr><td><code>fastboot flash boot boot.img</code></td><td>Write an image to the boot partition</td></tr>
+          <tr><td><code>fastboot getvar current-slot</code></td><td>Show the active slot on A/B devices</td></tr>
+          <tr><td><code>fastboot reboot</code></td><td>Leave fastboot and boot normally</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <p><strong>Careful.</strong> <code>fastboot flash</code> writes to a partition permanently. Keep an untouched stock <code>boot.img</code> so you can flash it back, and prefer <code>fastboot boot</code> to test an image before flashing it.</p>
+      </div>
+
+      <h2 id="wireless">Wireless ADB</h2>
+      <p>Android 11 and newer can run ADB over Wi-Fi, no cable. On the phone: <em>Settings → System → Developer options → Wireless debugging</em>, then tap <strong>Pair device with pairing code</strong>.</p>
+<pre><code>adb pair 192.168.1.50:37099</code></pre>
+      <p>Enter the pairing code shown on the phone when prompted. Then connect to the port shown on the Wireless debugging screen (it is different from the pairing port):</p>
+<pre><code>adb connect 192.168.1.50:5555</code></pre>
+      <p>Both devices must be on the same network. Wireless debugging stays on while the phone is awake.</p>
+
+      <h2 id="trouble">Troubleshooting</h2>
+      <details><summary><b>adb devices shows unauthorized</b></summary>
+      <p>Accept the RSA prompt on the phone, ticking "Always allow". If no prompt shows, revoke authorisations in Developer options and replug.</p>
+      </details>
+      <details><summary><b>adb devices is empty</b></summary>
+      <p>Try a different cable and a different port — charge-only cables carry no data. Confirm the phone is set to File transfer (MTP) rather than charging only. On Linux check <code>lsusb</code> to see whether the device is present.</p>
+      </details>
+      <details><summary><b>no permissions (user in plugdev group) on Linux</b></summary>
+      <p>The USB device is not accessible to your user. Install udev rules for Android devices (your distro's <code>android-udev</code> package), add yourself to the <code>plugdev</code> group, and replug. A temporary workaround is running the command with <code>sudo</code>.</p>
+      </details>
+      <details><summary><b>fastboot devices finds nothing</b></summary>
+      <p>Make sure the phone is actually in the bootloader (screen shows fastboot), not just plugged in. Reinstall platform-tools, then check <code>lsusb</code>. Some devices need a USB 2.0 port or a different cable.</p>
+      </details>
+    </section>
+
+  </div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <span>Wild Kernels · GPL-3.0 · built in public</span>
+    <span class="links">
+      <a href="https://t.me/WildKernels" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://github.com/WildKernels" target="_blank" rel="noopener">GitHub</a>
+      <a href="../builds.html">Builds</a>
+      <a href="../docs.html">Docs</a>
+    </span>
+  </div>
+</footer>
+
+<script src="../stats.js?v=8"></script>
+<script src="../assets/showcase.js?v=8"></script>
+</body>
+</html>
