@@ -100,6 +100,22 @@
     var f1v = function (a) { return a.line || a.device || ""; };
     var f2v = function (a) { return a.android || (a.oneui ? "One UI " + a.oneui : "") || ""; };
 
+    // newest kernel line we ship (currently 6.18) — the line filter offers
+    // only All and the latest one
+    function latestLine() {
+      var best = "";
+      var cmp = function (a, b) {
+        var pa = a.split(".").map(Number), pb = b.split(".").map(Number);
+        return pa[0] - pb[0] || (pa[1] || 0) - (pb[1] || 0);
+      };
+      Object.keys(D.repos).forEach(function (k) {
+        (D.repos[k].assets || []).forEach(function (a) {
+          if (a.line && (!best || cmp(a.line, best) > 0)) best = a.line;
+        });
+      });
+      return best;
+    }
+
     function uniq(list) {
       var seen = {}, out = [];
       list.forEach(function (v) {
@@ -125,7 +141,13 @@
       var L = LABELS[state.repo];
       el.l1.textContent = L.f1;
       el.l2.textContent = L.f2;
-      fillSelect(el.f1, uniq(assets().map(f1v)), state.f1);
+      var f1vals = uniq(assets().map(f1v));
+      if (L.f1 === "Kernel line") {
+        var latest = latestLine();
+        f1vals = latest ? [latest] : [];
+        if (state.f1 && f1vals.indexOf(state.f1) < 0) f1vals.push(state.f1);
+      }
+      fillSelect(el.f1, f1vals, state.f1);
       fillSelect(el.f2, uniq(assets().map(f2v)), state.f2);
       if (L.root) {
         el.root.parentElement.hidden = false;
