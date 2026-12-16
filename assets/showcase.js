@@ -246,14 +246,14 @@
       grid.innerHTML = all.slice(0, state.limit).map(function (a) {
         var meta = [];
         if (a.version && !a.no_meta) meta.push('<span class="v">' + esc(a.version) + "</span>");
-        if (a.android) meta.push(esc(a.android));
-        if (a.oneui) meta.push("One UI: " + esc(a.oneui));
-        if (a.los) meta.push("LOS: " + esc(a.los));
-        if (a.device && !a.no_meta) meta.push((a.oneui || a.los ? "Model: " : "") + esc(a.device));
-        if (a.channel) meta.push(esc(a.channel));
-        if (a.susfs) meta.push(esc(a.susfs));
-        if (a.kind === "manager") meta.push((a.spoofed ? "spoofed" : "normal") + " · " + esc(a.abi || ""));
-        if (a.kind === "module") meta.push("meta module");
+        if (a.android) meta.push("<span>" + esc(a.android) + "</span>");
+        if (a.oneui) meta.push("<span>One UI: " + esc(a.oneui) + "</span>");
+        if (a.los) meta.push("<span>LOS: " + esc(a.los) + "</span>");
+        if (a.device && !a.no_meta) meta.push("<span>" + (a.oneui || a.los ? "Model: " : "") + esc(a.device) + "</span>");
+        if (a.channel) meta.push("<span>" + esc(a.channel) + "</span>");
+        if (a.susfs) meta.push("<span>" + esc(a.susfs) + "</span>");
+        if (a.kind === "manager") meta.push("<span>" + (a.spoofed ? "spoofed" : "normal") + " · " + esc(a.abi || "") + "</span>");
+        if (a.kind === "module") meta.push("<span>meta module</span>");
         if (!a.no_meta) meta.push('<span class="r">' + esc(a.root || a.kind) + "</span>");
         meta.push('<span class="s">' + size(a.size) + " · " + fmt(a.dl) + " ↓</span>");
         return '<article class="bitem">' +
