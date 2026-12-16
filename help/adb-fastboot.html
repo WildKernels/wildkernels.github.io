@@ -52,12 +52,9 @@
       <p>USB debugging is a hidden setting. Unlocking it takes two steps.</p>
       <ol>
         <li><strong>Unlock Developer options.</strong> <em>Settings → About phone → Build number</em> — tap it seven times. The phone confirms "You are a developer now". On some skins the build number lives under <em>About phone → Software information</em>.</li>
-        <li><strong>Turn on USB debugging.</strong> <em>Settings → System → Developer options → USB debugging</em>. On Samsung it is at the bottom of Developer options.</li>
+        <li><strong>Turn on USB debugging.</strong> <em>Settings → System → Developer options → USB debugging</em>.</li>
       </ol>
       <p>Now plug the phone into the computer. A prompt appears on the phone asking to allow USB debugging — tick <strong>Always allow from this computer</strong> and hit Allow. The prompt sometimes only appears after the computer runs an <code>adb</code> command, so if you do not see it, run <code>adb devices</code> first.</p>
-      <div class="callout note">
-        <p><strong>Note.</strong> Developer options and USB debugging do not root the phone or trip any knobs by themselves — they only let a computer talk to it. You can turn USB debugging back off when you are done.</p>
-      </div>
 
       <h2 id="setup">Install the tools</h2>
       <p>You need the Android platform-tools package, which contains both <code>adb</code> and <code>fastboot</code>.</p>
