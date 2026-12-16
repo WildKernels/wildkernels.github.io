@@ -100,22 +100,6 @@
     var f1v = function (a) { return a.line || a.device || ""; };
     var f2v = function (a) { return a.android || (a.oneui ? "One UI " + a.oneui : "") || ""; };
 
-    // newest kernel line we ship (currently 6.18) — the line filter offers
-    // only All and the latest one
-    function latestLine() {
-      var best = "";
-      var cmp = function (a, b) {
-        var pa = a.split(".").map(Number), pb = b.split(".").map(Number);
-        return pa[0] - pb[0] || (pa[1] || 0) - (pb[1] || 0);
-      };
-      Object.keys(D.repos).forEach(function (k) {
-        (D.repos[k].assets || []).forEach(function (a) {
-          if (a.line && (!best || cmp(a.line, best) > 0)) best = a.line;
-        });
-      });
-      return best;
-    }
-
     function uniq(list) {
       var seen = {}, out = [];
       list.forEach(function (v) {
@@ -130,9 +114,10 @@
       });
     }
 
-    function fillSelect(sel, values, current, allLabel) {
+    function fillSelect(sel, values, current, allLabel, label) {
       sel.innerHTML = '<option value="">' + (allLabel || "All") + "</option>" + values.map(function (v) {
-        return '<option value="' + esc(v) + '"' + (v === current ? " selected" : "") + ">" + esc(v) + "</option>";
+        var text = label ? label(v) : v;
+        return '<option value="' + esc(v) + '"' + (v === current ? " selected" : "") + ">" + esc(text) + "</option>";
       }).join("");
       sel.disabled = !values.length;
     }
@@ -143,12 +128,19 @@
       el.l2.textContent = L.f2;
       var f1vals = uniq(assets().map(f1v));
       if (L.f1 === "Kernel line") {
-        var latest = latestLine();
-        f1vals = latest ? [latest] : [];
-        if (state.f1 && f1vals.indexOf(state.f1) < 0) f1vals.push(state.f1);
+        // only real kernel lines here — device names belong to the device tabs
+        f1vals = f1vals.filter(function (v) { return /^\d+\.\d+$/.test(v); });
       }
       fillSelect(el.f1, f1vals, state.f1);
-      fillSelect(el.f2, uniq(assets().map(f2v)), state.f2);
+      var f2vals = uniq(assets().map(f2v));
+      if (L.f2 === "Android target") {
+        // numbers only for Android targets; One UI versions live on the Samsung tab
+        f2vals = f2vals.filter(function (v) { return /^android\d+$/.test(v); });
+      }
+      fillSelect(el.f2, f2vals, state.f2, "All", function (v) {
+        var m = /^android(\d+)$/.exec(v);
+        return m ? m[1] : v;
+      });
       if (L.root) {
         el.root.parentElement.hidden = false;
         fillSelect(el.root, uniq(assets().map(function (a) { return a.root; })), state.root);
