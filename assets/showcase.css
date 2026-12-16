@@ -49,6 +49,18 @@ header{position:sticky;top:0;z-index:30;background:rgba(4,16,13,.86);backdrop-fi
 .hero .meta{margin-top:22px;font-size:13.5px;color:var(--dim-2)}
 .hero .meta b{color:#dbe8e0;font-weight:500}
 .hero .meta a{color:var(--mint);border-bottom:1px solid rgba(111,224,176,.35)}
+/* per-repo release list on the home page */
+.repo-meta{margin-top:22px;max-width:560px;border-top:1px solid var(--line)}
+.rm-row{display:grid;grid-template-columns:112px 110px minmax(0,1fr) auto;align-items:baseline;gap:0 14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--dim-2)}
+.rm-name{color:#dbe8e0;font-weight:500;overflow-wrap:anywhere}
+.rm-tag{font-family:var(--m);font-size:12px;color:var(--mint);border-bottom:1px solid rgba(111,224,176,.35)}
+.rm-date{color:var(--dim-2);white-space:nowrap}
+.rm-count{font-family:var(--m);font-size:12px;color:var(--dim-2);white-space:nowrap;text-align:right}
+@media (max-width:520px){
+  .rm-row{display:flex;flex-wrap:wrap;gap:2px 12px}
+  .rm-name{min-width:0}
+  .rm-count{margin-left:auto}
+}
 
 /* lookup card */
 .lookup{border:1px solid rgba(180,255,215,.18);border-radius:18px;background:linear-gradient(180deg,#0c231c,#07150f);

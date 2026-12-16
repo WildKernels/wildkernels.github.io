@@ -28,7 +28,23 @@
       if (n !== undefined && slot) slot.textContent = fmt(n);
     });
     renderTiles();
+    renderRepoMeta();
     statsReady = true;
+  }
+
+  /* home page: one line per kernel tree with its latest release */
+  function renderRepoMeta() {
+    var host = $("#repo-meta");
+    var list = window.WK_STATS && window.WK_STATS.repos;
+    if (!host || !list || !list.length) return;
+    host.innerHTML = list.map(function (r) {
+      return '<div class="rm-row">' +
+        '<span class="rm-name">' + esc(r.name) + '</span>' +
+        '<a class="rm-tag" href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.tag) + '</a>' +
+        '<span class="rm-date">' + esc(r.date_text) + '</span>' +
+        '<span class="rm-count">' + fmt(r.images) + ' images</span>' +
+        '</div>';
+    }).join('');
   }
 
   function renderTiles() {

@@ -11,6 +11,9 @@
   var TTL = 15 * 60 * 1000;
 
   function emit(stats) {
+    // the live payload only describes the GKI release; keep the per-repo
+    // summary that came from stats.js so the home page still has it
+    if (!stats.repos && window.WK_STATS && window.WK_STATS.repos) stats.repos = window.WK_STATS.repos;
     window.WK_STATS = stats;
     document.dispatchEvent(new CustomEvent("wk:stats", { detail: stats }));
   }

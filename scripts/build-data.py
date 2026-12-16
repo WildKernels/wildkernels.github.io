@@ -126,6 +126,26 @@ for k, av in matrix.items():
     vers = [v for lst in av.values() for v in lst]
     line_newest[k] = max(vers, key=lambda v: tuple(map(int, v.split("-")[0].split("."))))
 line_order = sorted(matrix.keys(), key=lambda v: tuple(map(int, v.split("."))))
+# per-repo summary for the home page: one row per kernel tree
+_SHORT = {"gki": "GKI", "oneplus": "OnePlus", "samsung": "Samsung", "sultan": "Sultan / Pixel"}
+def _images(assets):
+    return sum(1 for a in assets
+               if a.get("kind") == "kernel" or str(a.get("name", "")).lower().endswith("anykernel3.zip"))
+repos_summary = []
+for key, _repo in REPOS:
+    r = data["repos"][key]
+    dd = _dt.date.fromisoformat(r["published"])
+    repos_summary.append({
+        "key": key,
+        "name": _SHORT.get(key, key),
+        "repo": r["repo"],
+        "tag": r["tag"],
+        "published": r["published"],
+        "date_text": f"{dd.day} {dd.strftime('%B %Y')}",
+        "images": _images(r["assets"]),
+        "stars": r["stars"],
+        "url": r["url"],
+    })
 stats = {
     "tag": data["repos"]["gki"]["tag"],
     "published": _pub,
@@ -134,6 +154,7 @@ stats = {
     "lines": len(lines),
     "assets": len(gki),
     "roots": len(roots),
+    "repos": repos_summary,
     "line_counts": dict(sorted(per_line.items(), key=lambda kv: tuple(map(int, kv[0].split("."))))),
     "line_targets": dict(sorted(line_targets.items(), key=lambda kv: tuple(map(int, kv[0].split("."))))),
     "line_newest": dict(sorted(line_newest.items(), key=lambda kv: tuple(map(int, kv[0].split("."))))),
