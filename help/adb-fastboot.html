@@ -42,7 +42,6 @@
 <li><a href="#connect">Connect and verify</a></li>
 <li><a href="#adb">ADB commands</a></li>
 <li><a href="#fastboot">Fastboot</a></li>
-<li><a href="#wireless">Wireless ADB</a></li>
 <li><a href="#trouble">Troubleshooting</a></li>
 </ol>
   </nav>
@@ -121,13 +120,6 @@ adb devices</code></pre>
       <div class="callout">
         <p><strong>Careful.</strong> <code>fastboot flash</code> writes to a partition permanently. Keep an untouched stock <code>boot.img</code> so you can flash it back, and prefer <code>fastboot boot</code> to test an image before flashing it.</p>
       </div>
-
-      <h2 id="wireless">Wireless ADB</h2>
-      <p>Android 11 and newer can run ADB over Wi-Fi, no cable. On the phone: <em>Settings → System → Developer options → Wireless debugging</em>, then tap <strong>Pair device with pairing code</strong>.</p>
-<pre><code>adb pair 192.168.1.50:37099</code></pre>
-      <p>Enter the pairing code shown on the phone when prompted. Then connect to the port shown on the Wireless debugging screen (it is different from the pairing port):</p>
-<pre><code>adb connect 192.168.1.50:5555</code></pre>
-      <p>Both devices must be on the same network. Wireless debugging stays on while the phone is awake.</p>
 
       <h2 id="trouble">Troubleshooting</h2>
       <details><summary><b>adb devices shows unauthorized</b></summary>
