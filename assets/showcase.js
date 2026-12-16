@@ -143,7 +143,14 @@
       });
       if (L.root) {
         el.root.parentElement.hidden = false;
-        fillSelect(el.root, uniq(assets().map(function (a) { return a.root; })), state.root);
+        var rootVals = uniq(assets().map(function (a) { return a.root; }));
+        if (L.root === "Root flavor") {
+          // the three root flavours we ship, in a fixed order
+          var flavours = ["KernelSU", "KernelSU-Next", "BakaSU"];
+          rootVals = flavours.filter(function (f) { return rootVals.indexOf(f) >= 0; });
+          if (state.root && rootVals.indexOf(state.root) < 0) rootVals.push(state.root);
+        }
+        fillSelect(el.root, rootVals, state.root);
       } else {
         el.root.parentElement.hidden = true;
       }
