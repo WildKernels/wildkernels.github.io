@@ -150,7 +150,7 @@ stats = {
     "tag": data["repos"]["gki"]["tag"],
     "published": _pub,
     "date_text": f"{_d.day} {_d.strftime('%B %Y')}",
-    "kernel_builds": len(kernels),
+    "kernel_builds": _images(gki),
     "lines": len(lines),
     "assets": len(gki),
     "roots": len(roots),

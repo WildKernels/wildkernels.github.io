@@ -89,13 +89,20 @@
       l1: $("#l1"), sort: $("#sort"), clear: $("#clear")
     };
 
+    // only flashable kernel images are listed and counted — manager APKs and
+    // the NoMount metamodule ship in the same release but are not kernels
+    var isImage = function (a) {
+      return a.kind === "kernel" || /anykernel3\.zip$/i.test(a.name || "");
+    };
     var assets = function () {
+      var out;
       if (state.repo === "all") {
-        var out = [];
+        out = [];
         Object.keys(D.repos).forEach(function (k) { out = out.concat(D.repos[k].assets || []); });
-        return out;
+      } else {
+        out = D.repos[state.repo].assets || [];
       }
-      return D.repos[state.repo].assets;
+      return out.filter(isImage);
     };
     // kernel tabs: one entry per line + Android target, e.g. "5.10-android12";
     // device tabs: the device name
@@ -166,8 +173,8 @@
       $$(".tab", el.tabs).forEach(function (t) {
         var repo = t.dataset.repo;
         var n = repo === "all"
-          ? Object.keys(D.repos).reduce(function (s, k) { return s + (D.repos[k].assets || []).length; }, 0)
-          : (D.repos[repo] && D.repos[repo].assets || []).length;
+          ? Object.keys(D.repos).reduce(function (s, k) { return s + (D.repos[k].assets || []).filter(isImage).length; }, 0)
+          : ((D.repos[repo] && D.repos[repo].assets) || []).filter(isImage).length;
         var span = t.querySelector("span");
         if (span) span.textContent = fmt(n);
       });
