@@ -34,6 +34,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(4,16,13,.86);backdrop-fi
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;border:1px solid var(--line);
      padding:12px 18px;min-height:46px;font-size:15px;font-weight:500;transition:background-color .15s, border-color .15s, color .15s}
 .btn:hover{background:rgba(255,255,255,.05)}
+.btn:active,.tab:active,.clear:active,.bitem .get:active{opacity:.78}
 .btn.primary{background:var(--lime);border-color:var(--lime);color:#0b1a07;font-weight:600}
 .btn.primary:hover{background:#caff63;box-shadow:0 8px 20px -12px rgba(0,0,0,.7)}
 .btn.sm{padding:9px 14px;min-height:40px;font-size:14px}
