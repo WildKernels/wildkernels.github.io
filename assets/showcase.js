@@ -72,6 +72,12 @@
 
   /* ---------- build browser ---------- */
   var grid = $("#bgrid");
+  if (grid && !(window.WK && window.WK.repos)) {
+    // data.js did not load: say so instead of leaving an em dash and an empty grid
+    var errCount = $("#count");
+    if (errCount) errCount.textContent = "build list unavailable";
+    grid.innerHTML = '<p class="load-error">The build list could not load. Reload the page, or browse the releases on <a href="https://github.com/WildKernels">github.com/WildKernels</a>.</p>';
+  }
   if (grid && window.WK && window.WK.repos) {
     var D = window.WK;
 
@@ -145,7 +151,9 @@
           f1vals.sort(function (a, b) { return a.localeCompare(b, undefined, { numeric: true }); });
         }
       }
-      fillSelect(el.f1, f1vals, state.f1);
+      fillSelect(el.f1, f1vals, state.f1, "All", L.f1 === "Kernel Version"
+        ? function (v) { return /-android/.test(v) ? v : v + " (all targets)"; }
+        : null);
       if (L.root) {
         el.root.parentElement.hidden = false;
         var rootVals = uniq(assets().map(function (a) { return a.root; }));
@@ -258,7 +266,7 @@
         meta.push('<span class="s">' + size(a.size) + " · " + fmt(a.dl) + " ↓</span>");
         return '<article class="bitem">' +
           '<span class="fname">' + mark(a.name) + "</span>" +
-          '<a class="get" href="' + esc(a.url) + '">download ↓</a>' +
+          '<a class="get" href="' + esc(a.url) + '" aria-label="Download ' + esc(a.name) + '">download ↓</a>' +
           '<span class="fmeta">' + meta.join("") + "</span></article>";
       }).join("");
 
@@ -275,41 +283,58 @@
         state.limit = 24;
         el.q.value = "";
         $$(".tab", el.tabs).forEach(function (x) {
-          x.setAttribute("aria-selected", String(x === t));
+          x.setAttribute("aria-pressed", String(x === t));
         });
-        sync(); fillTabCounts(); render();
+        sync(); fillTabCounts(); render(); writeHash();
       });
     });
 
     [el.f1, el.root].forEach(function (sel) {
       sel.addEventListener("change", function () {
         state[sel.id === "f1" ? "f1" : "root"] = sel.value;
-        state.limit = 24; render();
+        state.limit = 24; render(); writeHash();
       });
     });
-    el.q.addEventListener("input", function () { state.q = el.q.value; state.limit = 24; render(); });
-    el.sort.addEventListener("change", function () { state.sort = el.sort.value; render(); });
+    el.q.addEventListener("input", function () { state.q = el.q.value; state.limit = 24; render(); writeHash(); });
+    el.sort.addEventListener("change", function () { state.sort = el.sort.value; render(); writeHash(); });
     if (el.clear) el.clear.addEventListener("click", function () {
       state.f1 = state.root = state.q = "";
-      el.q.value = ""; state.limit = 24; sync(); render();
+      el.q.value = ""; state.limit = 24; sync(); render(); writeHash();
     });
     $("button", el.more).addEventListener("click", function () { state.limit += 24; render(); });
 
-    // deep links: builds.html#line=6.1&android=android14&root=KernelSU
+    // deep links: builds.html#line=6.1&android=android14&root=KernelSU&q=&sort=
     function applyHash() {
       var h = new URLSearchParams(location.hash.replace(/^#/, ""));
-      if (!h.toString()) return;
-      if (h.get("repo") && (h.get("repo") === "all" || D.repos[h.get("repo")])) state.repo = h.get("repo");
+      var repo = h.get("repo") || "all";
+      state.repo = D.repos[repo] ? repo : "all";
       var _line = h.get("line") || "", _android = h.get("android") || "";
       state.f1 = _line && _android ? _line + "-" + _android : _line;
       state.root = h.get("root") || "";
       state.q = h.get("q") || "";
+      state.sort = h.get("sort") || "dl";
       el.q.value = state.q;
+      el.sort.value = state.sort;
       state.limit = 24;
       $$(".tab", el.tabs).forEach(function (x) {
-        x.setAttribute("aria-selected", String(x.dataset.repo === state.repo));
+        x.setAttribute("aria-pressed", String(x.dataset.repo === state.repo));
       });
       sync(); fillTabCounts(); render();
+    }
+    // keep the view in the URL so reload, back and shared links work
+    function writeHash() {
+      var p = new URLSearchParams();
+      if (state.repo !== "all") p.set("repo", state.repo);
+      if (state.f1) {
+        var i = state.f1.indexOf("-android");
+        if (i > 0) { p.set("line", state.f1.slice(0, i)); p.set("android", state.f1.slice(i + 1)); }
+        else p.set("line", state.f1);
+      }
+      if (state.root) p.set("root", state.root);
+      if (state.q.trim()) p.set("q", state.q.trim());
+      if (state.sort !== "dl") p.set("sort", state.sort);
+      var qs = p.toString();
+      history.replaceState(null, "", location.pathname + location.search + (qs ? "#" + qs : ""));
     }
     applyHash();
     window.addEventListener("hashchange", applyHash);
@@ -363,20 +388,19 @@
     spy();
   }
 
-  /* ---------- copy buttons ---------- */
+  /* ---------- copy buttons on code blocks (docs + help) ---------- */
   $$("pre").forEach(function (pre) {
+    if (pre.closest(".lookup")) return; // the home lookup card shows example output, nothing to copy
     var btn = document.createElement("button");
     btn.type = "button";
+    btn.className = "pre-copy";
     btn.textContent = "copy";
-    btn.style.cssText = "position:absolute;top:8px;right:8px;font:500 9.5px var(--m);letter-spacing:.12em;text-transform:uppercase;" +
-      "background:#0b1a14;color:#cfcabb;border:1px solid #2b4034;border-radius:6px;padding:5px 8px;opacity:0;transition:opacity .15s";
-    pre.style.position = "relative";
+    btn.setAttribute("aria-label", "Copy code");
+    pre.classList.add("has-copy");
     pre.appendChild(btn);
-    pre.addEventListener("mouseenter", function () { btn.style.opacity = "1"; });
-    pre.addEventListener("mouseleave", function () { btn.style.opacity = "0"; });
     btn.addEventListener("click", function () {
       var code = pre.querySelector("code") || pre;
-      navigator.clipboard.writeText(code.innerText.replace(/\ncopy$/, "")).then(function () {
+      navigator.clipboard.writeText(code.innerText).then(function () {
         btn.textContent = "copied";
         setTimeout(function () { btn.textContent = "copy"; }, 1400);
       });
